@@ -1,5 +1,7 @@
 # streak-kit
 
+[![CI](https://github.com/lazy-ants/streak-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/lazy-ants/streak-kit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 One habit-streak algorithm, three mobile-ready implementations that share a single spec and the same test cases:
 
 | Platform | Directory | Language | Test command |
