@@ -33,4 +33,4 @@ left to the host app.
 
 ## License
 
-MIT © Lazy Ants Agency
+MIT © Lazy Ants
