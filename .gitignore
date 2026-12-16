@@ -1,0 +1,12 @@
+.DS_Store
+# Swift
+swift/.build/
+swift/.swiftpm/
+# Dart
+dart/.dart_tool/
+dart/pubspec.lock
+# Kotlin / Gradle
+kotlin/.gradle/
+kotlin/build/
+*.class
+kotlin/.kotlin/
