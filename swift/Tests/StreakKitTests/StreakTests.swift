@@ -3,9 +3,10 @@ import XCTest
 
 final class StreakTests: XCTestCase {
     private func check(_ completions: [String], today: String = "2026-03-10",
-                       current: Int, longest: Int, line: UInt = #line) throws {
+                       current: Int, longest: Int, atRisk: Bool = false,
+                       line: UInt = #line) throws {
         let r = try Streak.compute(completions: completions, today: today)
-        XCTAssertEqual(r, StreakResult(current: current, longest: longest), line: line)
+        XCTAssertEqual(r, StreakResult(current: current, longest: longest, atRisk: atRisk), line: line)
     }
 
     func testNoCompletions() throws { try check([], current: 0, longest: 0) }
@@ -14,7 +15,7 @@ final class StreakTests: XCTestCase {
         try check(["2026-03-08", "2026-03-09", "2026-03-10"], current: 3, longest: 3)
     }
     func testTodayNotDoneYetKeepsStreak() throws {
-        try check(["2026-03-08", "2026-03-09"], current: 2, longest: 2)
+        try check(["2026-03-08", "2026-03-09"], current: 2, longest: 2, atRisk: true)
     }
     func testGapYesterdayResetsCurrent() throws {
         try check(["2026-03-07", "2026-03-08"], current: 0, longest: 2)

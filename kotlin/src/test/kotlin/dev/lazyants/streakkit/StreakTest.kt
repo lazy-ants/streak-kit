@@ -10,12 +10,13 @@ class StreakTest {
         current: Int,
         longest: Int,
         today: String = "2026-03-10",
-    ) = assertEquals(StreakResult(current, longest), computeStreak(completions, today))
+        atRisk: Boolean = false,
+    ) = assertEquals(StreakResult(current, longest, atRisk), computeStreak(completions, today))
 
     @Test fun noCompletions() = check(emptyList(), 0, 0)
     @Test fun onlyToday() = check(listOf("2026-03-10"), 1, 1)
     @Test fun runEndingToday() = check(listOf("2026-03-08", "2026-03-09", "2026-03-10"), 3, 3)
-    @Test fun todayNotDoneYetKeepsStreak() = check(listOf("2026-03-08", "2026-03-09"), 2, 2)
+    @Test fun todayNotDoneYetKeepsStreak() = check(listOf("2026-03-08", "2026-03-09"), 2, 2, atRisk = true)
     @Test fun gapYesterdayResetsCurrent() = check(listOf("2026-03-07", "2026-03-08"), 0, 2)
 
     @Test fun longestDiffersFromCurrent() =

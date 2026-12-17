@@ -1,6 +1,14 @@
 public struct StreakResult: Equatable {
     public let current: Int
     public let longest: Int
+    /// The current streak is alive, but `today` is not completed yet.
+    public let atRisk: Bool
+
+    init(current: Int, longest: Int, atRisk: Bool = false) {
+        self.current = current
+        self.longest = longest
+        self.atRisk = atRisk
+    }
 }
 
 public enum Streak {
@@ -12,7 +20,8 @@ public enum Streak {
             let n = try DayNumber.parse(text)
             if n <= todayNumber { days.insert(n) }
         }
-        return StreakResult(current: current(days, today: todayNumber), longest: longest(days))
+        let run = current(days, today: todayNumber)
+        return StreakResult(current: run, longest: longest(days), atRisk: run > 0 && !days.contains(todayNumber))
     }
 
     private static func current(_ days: Set<Int>, today: Int) -> Int {

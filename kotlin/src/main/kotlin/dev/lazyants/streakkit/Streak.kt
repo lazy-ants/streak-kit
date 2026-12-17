@@ -1,6 +1,7 @@
 package dev.lazyants.streakkit
 
-data class StreakResult(val current: Int, val longest: Int)
+/** [atRisk]: the current streak is alive, but `today` is not completed yet. */
+data class StreakResult(val current: Int, val longest: Int, val atRisk: Boolean = false)
 
 /**
  * Computes the current and longest streak from ISO (`YYYY-MM-DD`) dates.
@@ -15,7 +16,8 @@ fun computeStreak(completions: Iterable<String>, today: String): StreakResult {
         val n = parseDay(text)
         if (n <= todayNumber) days.add(n)
     }
-    return StreakResult(current = current(days, todayNumber), longest = longest(days))
+    val run = current(days, todayNumber)
+    return StreakResult(current = run, longest = longest(days), atRisk = run > 0 && todayNumber !in days)
 }
 
 private fun current(days: Set<Long>, today: Long): Int {

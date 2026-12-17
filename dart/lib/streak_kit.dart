@@ -3,22 +3,28 @@ library;
 
 /// Result of [computeStreak].
 class StreakResult {
-  const StreakResult({required this.current, required this.longest});
+  const StreakResult(
+      {required this.current, required this.longest, this.atRisk = false});
 
   final int current;
   final int longest;
+
+  /// The current streak is alive, but `today` is not completed yet.
+  final bool atRisk;
 
   @override
   bool operator ==(Object other) =>
       other is StreakResult &&
       other.current == current &&
-      other.longest == longest;
+      other.longest == longest &&
+      other.atRisk == atRisk;
 
   @override
-  int get hashCode => Object.hash(current, longest);
+  int get hashCode => Object.hash(current, longest, atRisk);
 
   @override
-  String toString() => 'StreakResult(current: $current, longest: $longest)';
+  String toString() =>
+      'StreakResult(current: $current, longest: $longest, atRisk: $atRisk)';
 }
 
 /// Computes the current and longest streak from ISO (`YYYY-MM-DD`) dates.
@@ -32,8 +38,11 @@ StreakResult computeStreak(Iterable<String> completions,
     final n = parseDay(text);
     if (n <= todayNumber) days.add(n);
   }
+  final run = _current(days, todayNumber);
   return StreakResult(
-      current: _current(days, todayNumber), longest: _longest(days));
+      current: run,
+      longest: _longest(days),
+      atRisk: run > 0 && !days.contains(todayNumber));
 }
 
 int _current(Set<int> days, int today) {

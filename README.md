@@ -11,7 +11,8 @@ One habit-streak algorithm, three mobile-ready implementations that share a sing
 | Android | [`kotlin/`](kotlin) | Pure Kotlin (JVM) module | `gradle test` |
 
 Given completion days and a `today`, each returns the **current** streak (the run ending today, or
-yesterday if today is not done yet) and the **longest** streak. Dates are plain `YYYY-MM-DD` strings
+yesterday if today is not done yet), the **longest** streak, and `atRisk` (alive, but today is not
+done yet: the moment to send a reminder). Dates are plain `YYYY-MM-DD` strings
 converted with a civil-from-days algorithm, so results never depend on the device time zone or DST.
 The full contract and reference cases are in [SPEC.md](SPEC.md).
 

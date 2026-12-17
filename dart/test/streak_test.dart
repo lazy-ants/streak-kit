@@ -5,9 +5,10 @@ void main() {
   void check(List<String> completions,
       {String today = '2026-03-10',
       required int current,
-      required int longest}) {
+      required int longest,
+      bool atRisk = false}) {
     expect(computeStreak(completions, today: today),
-        StreakResult(current: current, longest: longest));
+        StreakResult(current: current, longest: longest, atRisk: atRisk));
   }
 
   test('no completions', () => check([], current: 0, longest: 0));
@@ -17,7 +18,8 @@ void main() {
       () => check(['2026-03-08', '2026-03-09', '2026-03-10'],
           current: 3, longest: 3));
   test('today not done yet keeps the streak',
-      () => check(['2026-03-08', '2026-03-09'], current: 2, longest: 2));
+      () => check(['2026-03-08', '2026-03-09'],
+          current: 2, longest: 2, atRisk: true));
   test('gap yesterday resets current',
       () => check(['2026-03-07', '2026-03-08'], current: 0, longest: 2));
   test('longest differs from current', () {
