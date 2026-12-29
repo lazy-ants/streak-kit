@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # From v6 on, caching is a proprietary component with its own terms of use.
+      - dependency-name: gradle/actions
+        update-types: ["version-update:semver-major"]
