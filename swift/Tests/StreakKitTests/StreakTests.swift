@@ -43,4 +43,18 @@ final class StreakTests: XCTestCase {
             }
         }
     }
+
+    func testIsoDayDependsOnTheTimeZone() throws {
+        let instant = Date(timeIntervalSince1970: 1_773_185_400)  // 2026-03-10T23:30:00Z
+        let zones = [("UTC", "2026-03-10"), ("Asia/Tokyo", "2026-03-11"), ("America/New_York", "2026-03-10")]
+        for (id, day) in zones {
+            XCTAssertEqual(Streak.isoDay(instant, in: try XCTUnwrap(TimeZone(identifier: id))), day, id)
+        }
+    }
+
+    func testIsoDayPadsAndCanBeParsed() throws {
+        let utc = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        XCTAssertEqual(Streak.isoDay(Date(timeIntervalSince1970: 0), in: utc), "1970-01-01")
+        XCTAssertEqual(try DayNumber.parse(Streak.isoDay(Date(timeIntervalSince1970: 86_400), in: utc)), 1)
+    }
 }

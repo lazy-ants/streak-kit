@@ -61,4 +61,15 @@ void main() {
           reason: bad);
     }
   });
+
+  test('isoDay reads the date in its own zone', () {
+    expect(isoDay(DateTime.utc(2026, 3, 10, 23, 30)), '2026-03-10');
+    expect(isoDay(DateTime(2026, 3, 10, 23, 30)), '2026-03-10');
+    expect(isoDay(DateTime(2026, 3, 10)), '2026-03-10');
+  });
+
+  test('isoDay pads and can be parsed', () {
+    expect(isoDay(DateTime.utc(1970, 1, 1)), '1970-01-01');
+    expect(parseDay(isoDay(DateTime.utc(1970, 1, 2))), 1);
+  });
 }

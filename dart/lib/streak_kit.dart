@@ -45,6 +45,14 @@ StreakResult computeStreak(Iterable<String> completions,
       atRisk: run > 0 && !days.contains(todayNumber));
 }
 
+/// The `YYYY-MM-DD` day of [date], read in the zone the [DateTime] itself is in:
+/// local for `DateTime.now()`, UTC for a UTC value (call `toLocal()` first if the
+/// user's day is wanted).
+String isoDay(DateTime date) {
+  String pad(int value, int width) => value.toString().padLeft(width, '0');
+  return '${pad(date.year, 4)}-${pad(date.month, 2)}-${pad(date.day, 2)}';
+}
+
 int _current(Set<int> days, int today) {
   var cursor = days.contains(today) ? today : today - 1;
   var count = 0;

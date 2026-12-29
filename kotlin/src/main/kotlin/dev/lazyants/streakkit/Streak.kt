@@ -1,5 +1,10 @@
 package dev.lazyants.streakkit
 
+import java.util.Calendar
+import java.util.GregorianCalendar
+import java.util.Locale
+import java.util.TimeZone
+
 /** [atRisk]: the current streak is alive, but `today` is not completed yet. */
 data class StreakResult(val current: Int, val longest: Int, val atRisk: Boolean = false)
 
@@ -18,6 +23,19 @@ fun computeStreak(completions: Iterable<String>, today: String): StreakResult {
     }
     val run = current(days, todayNumber)
     return StreakResult(current = run, longest = longest(days), atRisk = run > 0 && todayNumber !in days)
+}
+
+/**
+ * The `YYYY-MM-DD` day of [epochMillis] on a wall clock in [timeZone].
+ *
+ * Always uses the Gregorian calendar and ASCII digits, whatever the default locale is, and works on
+ * every Android version without desugaring.
+ */
+fun isoDay(epochMillis: Long, timeZone: TimeZone = TimeZone.getDefault()): String {
+    val c = GregorianCalendar(timeZone, Locale.ROOT).apply { timeInMillis = epochMillis }
+    return "%04d-%02d-%02d".format(
+        Locale.ROOT, c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH),
+    )
 }
 
 private fun current(days: Set<Long>, today: Long): Int {

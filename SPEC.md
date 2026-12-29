@@ -19,6 +19,10 @@ All three implementations (Swift, Dart, Kotlin) follow this contract and share t
 Dates are handled as day numbers computed with the civil-from-days algorithm, so results do not
 depend on the device time zone or DST.
 
+**Making a day string:** `isoDay` turns an instant into `YYYY-MM-DD` as seen on a wall clock in the
+chosen time zone (the device's by default). It always uses the Gregorian calendar and ASCII digits,
+whatever calendar or numerals the user has selected.
+
 **Reference cases** (`today = 2026-03-10` unless noted)
 
 | # | Completions | current | longest |

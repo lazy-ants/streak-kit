@@ -1,5 +1,7 @@
 package dev.lazyants.streakkit
 
+import java.util.Locale
+import java.util.TimeZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -38,5 +40,29 @@ class StreakTest {
         for (bad in invalid) {
             assertFailsWith<IllegalArgumentException>(bad) { computeStreak(listOf(bad), "2026-03-10") }
         }
+    }
+
+    @Test fun isoDayDependsOnTheTimeZone() {
+        val instant = 1_773_185_400_000 // 2026-03-10T23:30:00Z
+        val zones = mapOf("UTC" to "2026-03-10", "Asia/Tokyo" to "2026-03-11", "America/New_York" to "2026-03-10")
+        for ((id, day) in zones) assertEquals(day, isoDay(instant, TimeZone.getTimeZone(id)), id)
+    }
+
+    @Test fun isoDayIgnoresTheDefaultLocale() {
+        val before = Locale.getDefault()
+        try {
+            for (tag in listOf("ar-SA-u-nu-arab", "th-TH-u-ca-buddhist-nu-thai", "ja-JP-u-ca-japanese")) {
+                Locale.setDefault(Locale.forLanguageTag(tag))
+                assertEquals("2026-03-10", isoDay(1_773_144_000_000, TimeZone.getTimeZone("UTC")), tag)
+            }
+        } finally {
+            Locale.setDefault(before)
+        }
+    }
+
+    @Test fun isoDayPadsAndCanBeParsed() {
+        val utc = TimeZone.getTimeZone("UTC")
+        assertEquals("1970-01-01", isoDay(0, utc))
+        assertEquals(1, parseDay(isoDay(86_400_000, utc)))
     }
 }

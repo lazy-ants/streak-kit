@@ -18,7 +18,7 @@ The full contract and reference cases are in [SPEC.md](SPEC.md).
 
 ```swift
 let r = try Streak.compute(completions: ["2026-03-09", "2026-03-10"], today: "2026-03-10")
-// StreakResult(current: 2, longest: 2)
+// StreakResult(current: 2, longest: 2, atRisk: false)
 ```
 
 ```dart
@@ -28,6 +28,27 @@ computeStreak(['2026-03-09', '2026-03-10'], today: '2026-03-10');
 ```kotlin
 computeStreak(listOf("2026-03-09", "2026-03-10"), today = "2026-03-10")
 ```
+
+### Getting `today`
+
+Use `isoDay` rather than a localised formatter. A device set to the Buddhist calendar formats 2026 as
+2569, and one with Arabic numerals produces digits that are not ASCII: the streak then drops to 0 or
+the date is rejected.
+
+```swift
+Streak.isoDay(Date())                  // device time zone; pass `in:` for another
+```
+
+```dart
+isoDay(DateTime.now());
+```
+
+```kotlin
+isoDay(System.currentTimeMillis())     // device time zone; pass `timeZone` for another
+```
+
+Store the day string at the moment of completion. Converting an old timestamp later, in another time
+zone, can move it to a different day.
 
 The modules contain only the domain logic. UI (SwiftUI, Flutter widgets, Compose) is intentionally
 left to the host app.
