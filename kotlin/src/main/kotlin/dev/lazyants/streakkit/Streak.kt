@@ -41,7 +41,8 @@ private fun longest(days: Set<Long>): Int {
     return best
 }
 
-private val ISO_DATE = Regex("""^(\d{4})-(\d{2})-(\d{2})$""")
+// Not \d: on Android it matches digits of every script.
+private val ISO_DATE = Regex("""^([0-9]{4})-([0-9]{2})-([0-9]{2})$""")
 
 /** Parses `YYYY-MM-DD` into days since 1970-01-01, independent of the time zone. */
 internal fun parseDay(text: String): Long {

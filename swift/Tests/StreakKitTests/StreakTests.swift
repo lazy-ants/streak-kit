@@ -36,7 +36,8 @@ final class StreakTests: XCTestCase {
     }
 
     func testInvalidDatesThrow() {
-        for bad in ["2026-13-01", "2026-02-30", "2025-02-29", "26-03-10", "2026/03/10", "", "2026-3-1"] {
+        for bad in ["2026-13-01", "2026-02-30", "2025-02-29", "26-03-10", "2026/03/10", "", "2026-3-1",
+                    "+026-03-10", "2026-+3-10", "2026-03-+9", "٢٠٢٦-٠٣-١٠"] {
             XCTAssertThrowsError(try Streak.compute(completions: [bad], today: "2026-03-10"), bad) {
                 XCTAssertEqual($0 as? StreakError, .invalidDate(bad))
             }

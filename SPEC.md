@@ -12,7 +12,8 @@ All three implementations (Swift, Dart, Kotlin) follow this contract and share t
    *yesterday* still counts (the day is not over), otherwise `current` is `0`.
 4. `atRisk` is true when `current` is above `0` and `today` is not completed yet (in the cases
    below: only number 4).
-5. Invalid date strings are an error (Swift: `StreakError.invalidDate`, Dart: `FormatException`,
+5. A date is exactly four, two and two ASCII digits joined by `-`, and a day that exists. Anything
+   else, signs and non-ASCII digits included, is an error (Swift: `StreakError.invalidDate`, Dart: `FormatException`,
    Kotlin: `IllegalArgumentException`).
 
 Dates are handled as day numbers computed with the civil-from-days algorithm, so results do not

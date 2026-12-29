@@ -9,7 +9,9 @@ public enum StreakError: Error, Equatable {
 enum DayNumber {
     static func parse(_ text: String) throws -> Int {
         let parts = text.split(separator: "-", omittingEmptySubsequences: false)
+        // `Int` also accepts a leading "+", so "+026" would pass for a year.
         guard parts.count == 3,
+              parts.allSatisfy({ $0.utf8.allSatisfy { (UInt8(ascii: "0")...UInt8(ascii: "9")).contains($0) } }),
               parts[0].count == 4, parts[1].count == 2, parts[2].count == 2,
               let y = Int(parts[0]), let m = Int(parts[1]), let d = Int(parts[2]),
               (1...12).contains(m), (1...daysIn(month: m, year: y)).contains(d)

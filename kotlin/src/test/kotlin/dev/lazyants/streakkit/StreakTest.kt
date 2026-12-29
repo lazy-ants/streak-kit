@@ -31,7 +31,11 @@ class StreakTest {
     @Test fun yearBoundary() = check(listOf("2025-12-31", "2026-01-01"), 2, 2, today = "2026-01-01")
 
     @Test fun invalidDatesThrow() {
-        for (bad in listOf("2026-13-01", "2026-02-30", "2025-02-29", "26-03-10", "2026/03/10", "", "2026-3-1")) {
+        val invalid = listOf(
+            "2026-13-01", "2026-02-30", "2025-02-29", "26-03-10", "2026/03/10", "", "2026-3-1",
+            "+026-03-10", "2026-+3-10", "2026-03-+9", "٢٠٢٦-٠٣-١٠",
+        )
+        for (bad in invalid) {
             assertFailsWith<IllegalArgumentException>(bad) { computeStreak(listOf(bad), "2026-03-10") }
         }
     }
