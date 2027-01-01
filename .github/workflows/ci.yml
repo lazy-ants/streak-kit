@@ -9,7 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: swift test
-        working-directory: swift
   dart:
     runs-on: ubuntu-latest
     steps:

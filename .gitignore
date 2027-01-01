@@ -1,7 +1,7 @@
 .DS_Store
 # Swift
-swift/.build/
-swift/.swiftpm/
+.build/
+.swiftpm/
 # Dart
 dart/.dart_tool/
 dart/pubspec.lock

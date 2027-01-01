@@ -6,7 +6,7 @@ One habit-streak algorithm, three mobile-ready implementations that share a sing
 
 | Platform | Directory | Language | Test command |
 |---|---|---|---|
-| iOS / macOS | [`swift/`](swift) | Swift Package | `swift test` |
+| iOS / macOS | [`swift/`](swift) | Swift Package | `swift test` (in the root) |
 | Flutter | [`dart/`](dart) | Pure Dart package | `dart test` |
 | Android | [`kotlin/`](kotlin) | Pure Kotlin (JVM) module | `gradle test` |
 

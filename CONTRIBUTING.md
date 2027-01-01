@@ -6,7 +6,7 @@ Bug reports and focused pull requests are welcome.
 
 The library is implemented three times, once per language, and all three follow `SPEC.md`:
 
-- `swift/`: tested with `swift test`.
+- `swift/`: tested with `swift test` from the repository root, where `Package.swift` has to be.
 - `dart/`: checked with `dart pub get`, `dart analyze` and `dart test`.
 - `kotlin/`: tested with `gradle test`.
 
