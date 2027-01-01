@@ -1,6 +1,6 @@
 name: streak_kit
 description: Habit streak calculation (current and longest). Pure Dart, works in Flutter apps.
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 
 environment:

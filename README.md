@@ -29,6 +29,30 @@ computeStreak(['2026-03-09', '2026-03-10'], today: '2026-03-10');
 computeStreak(listOf("2026-03-09", "2026-03-10"), today = "2026-03-10")
 ```
 
+### Install
+
+Nothing is published to a package registry; each platform takes the code from this repository.
+
+Swift, in `Package.swift` or in Xcode under *Add Package Dependencies*:
+
+```swift
+.package(url: "https://github.com/lazy-ants/streak-kit.git", from: "0.2.0")
+```
+
+Flutter and Dart, in `pubspec.yaml`:
+
+```yaml
+dependencies:
+  streak_kit:
+    git:
+      url: https://github.com/lazy-ants/streak-kit.git
+      path: dart
+      ref: v0.2.0
+```
+
+Android: copy [`Streak.kt`](kotlin/src/main/kotlin/dev/lazyants/streakkit/Streak.kt) into your
+project. It is one file without dependencies.
+
 ### Getting `today`
 
 Use `isoDay` rather than a localised formatter. A device set to the Buddhist calendar formats 2026 as
