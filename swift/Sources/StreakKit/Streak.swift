@@ -1,10 +1,10 @@
-public struct StreakResult: Equatable {
+public struct StreakResult: Equatable, Sendable {
     public let current: Int
     public let longest: Int
     /// The current streak is alive, but `today` is not completed yet.
     public let atRisk: Bool
 
-    init(current: Int, longest: Int, atRisk: Bool = false) {
+    public init(current: Int, longest: Int, atRisk: Bool = false) {
         self.current = current
         self.longest = longest
         self.atRisk = atRisk
